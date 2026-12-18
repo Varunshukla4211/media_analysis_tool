@@ -12,7 +12,12 @@ st.set_page_config(
 )
 
 # Make sure database tables exist on startup
-init_db()
+# Run DB initialization only ONCE per app startup (prevents race condition)
+@st.cache_resource
+def setup_database():
+    init_db()
+
+setup_database()
 
 st.title("📰 Ballesteros Comunicación de Litigios — Clipping Tool")
 st.caption("Automatización de clipping diario, glosario de medios y generación de informes en español.")
