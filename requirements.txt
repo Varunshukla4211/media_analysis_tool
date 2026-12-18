@@ -1,0 +1,8 @@
+streamlit
+sqlalchemy
+requests
+beautifulsoup4
+pandas
+openpyxl
+python-dotenv
+google-genai
